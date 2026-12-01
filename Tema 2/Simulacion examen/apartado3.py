@@ -1,36 +1,30 @@
 #Es el menu del programa que se repite hasta que se introduce s
-equiposInicial = []
-inicial = []
-equiposSemifinal = []
-semifinal = []
-equiposFinal = []
-final = []
-def Menu () :
+def Menu (lista) :      
     sal = False
     print("=================== MENU =====================")
     print("R) Registrar puntuaciones de equipo")
     print("L) Listar equipos y su puntuación por fase")
     print("C) Clasificados por fase")
     print("S) Salir")
-    Opciones = opcionElegida ()
+    Opciones = opcionElegida (lista)
     if Opciones:
         sal = True
     else:
         sal = False
-    return(sal)
+    return sal, lista
 
 #Este def lo que hace es leer la opcion elegida por teclado y devolver la opcion elegida para hacer la funcion que se pide
-def opcionElegida ():
+def opcionElegida (lista):
     sal = False
     op = input("Elige una de las opciones: ").upper()
     match op :
         case "R" :
             fase = faseElegida ()
-            registroPuntuaciones(fase)
+            lista = registroPuntuaciones(fase, lista)
 
         case "L":
             fase = faseElegida ()
-            listarPuntuacionesEquipo (fase)
+            listarPuntuacionesEquipo (fase, lista)
 
         case "C":
             print("caso C")
@@ -40,7 +34,7 @@ def opcionElegida ():
 
         case _ :
             print ("Opcion incorrecta")
-    return (sal)
+    return sal
 
 #Definicion para elegir la fase
 def faseElegida():
@@ -51,89 +45,90 @@ def faseElegida():
     return fase
 
 #Esta definicion esta registrando los equipos y las puntuaciones dependiendo de cada fase
-def registroPuntuaciones(fase):
+def registroPuntuaciones(fase, lista):
     match fase :
         case "INICIAL":
-            equiposInicial = []
-            inicial = []
+            lista[0] = []
             print ("Te voy a pedir 8 equipos y sus datos")
             for i in range (8):
                 nombreEquipos = input ("Dame el nombre del equipo: ")
                 datosEquipos = int(input("Dame los datos del equipo: "))
-                equiposInicial.append (nombreEquipos)
-                inicial.append (datosEquipos)
+                lista[0].append (nombreEquipos)
+                lista[0].append (datosEquipos)
 
             print ("===============================")
-            for i in range (8):
-                print (equiposInicial[i], ":", inicial[i])
-            #faseInicial = True
+            for i in range (0, 16, 2):
+                print (lista[0][i], ":", lista[0][i+1])
 
         case "SEMIFINAL":
-            equiposSemifinal = []
-            semifinal = []
+            lista[1] = []
             print ("Te voy a pedir 4 equipos y sus datos")
             for i in range (4):
                 nombreEquipos = input ("Dame el nombre del equipo: ")
                 datosEquipos = int(input("Dame los datos del equipo: "))
-                equiposSemifinal.append (nombreEquipos)
-                semifinal.append (datosEquipos)
+                lista[1].append (nombreEquipos)
+                lista[1].append (datosEquipos)
 
             print ("===============================")
-            for i in range (4):
-                print (equiposSemifinal[i], ":", semifinal[i])
-            #faseSemifinal = True
+            for i in range (0, 8, 2):
+                print (lista[1][i], ":", lista[1][i+1])
 
         case "FINAL":
-            equiposFinal = []
-            final = []
+            lista[2] = []
             print ("Te voy a pedir 2 equipos y sus datos")
             for i in range (2):
                 nombreEquipos = input ("Dame el nombre del equipo: ")
                 datosEquipos = int(input("Dame los datos del equipo: "))
-                equiposFinal.append (nombreEquipos)
-                final.append (datosEquipos)
+                lista[2].append (nombreEquipos)
+                lista[2].append (datosEquipos)
 
             print ("===============================")
-            for i in range (2):
-                print (equiposFinal[i], ":", final[i])
-
-            #faseFinal = True
+            for i in range (0, 4, 2):
+                print (lista[2][i], ":", lista[2][i+1])
 
     print ("===============================")
     print ("Datos registrados correctamente")
     print ("===============================")
+    return lista
 
-def listarPuntuacionesEquipo (fase):
+def iniciarListas () :
+    inicial = []
+    semifinal = []
+    final = []
+
+    return [inicial, semifinal, final]
+
+def listarPuntuacionesEquipo (fase, lista):
     match fase :
         case "INICIAL":
-            if len(equiposInicial) < 0:
+            if len(lista[0]) > 0:
                 print("===========================")
                 print ("Fase Inicial")
                 print("===========================")
-                for i in range (8) :
-                    print("El equipo", equiposInicial[i], "ha obtenido", inicial[i], "puntos")
+                for i in range (0,16,2) :
+                    print("El equipo", lista[0][i], "ha obtenido", lista[0][i+1], "puntos")
 
             else :
                 noValido (fase)
 
         case "SEMIFINAL":
-            if len(equiposSemifinal) < 0 :
+            if len(lista[1]) > 0 :
                 print("===========================")
                 print ("Fase Semifinal")
                 print("===========================")
-                for i in range (4) :
-                    print("El equipo", equiposSemifinal[i], "ha obtenido", semifinal[i], "puntos")
+                for i in range (0,8,2) :
+                    print("El equipo", lista[1][i], "ha obtenido", lista[1][i+1], "puntos")
             
             else :
                 noValido (fase)
 
         case "FINAL":
-            if len(equiposFinal) < 0 :
+            if len(lista[2]) > 0 :
                 print("===========================")
-                print ("Fase Inicial")
+                print ("Fase Final")
                 print("===========================")
-                for i in range (2) :
-                    print("El equipo", equiposFinal[i], "ha obtenido", final[i], "puntos")
+                for i in range (0,4,2) :
+                    print("El equipo", lista[2][i], "ha obtenido", lista[2][i+1], "puntos")
             
             else :
                 noValido (fase)
@@ -144,6 +139,7 @@ def noValido(fase) :
     print("La Fase", fase, "no ha sido registrada en el sistema")
     print("===================================================")
 
-salir = Menu()
+lista = iniciarListas()
+salir = Menu(lista)
 while salir != True:
-    salir = Menu()
+    salir = Menu(lista)

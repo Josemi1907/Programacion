@@ -9,13 +9,10 @@ def menu () :
 def eleccionCorrecta () :
     good = False
     eleccion = input("->").lower()
-    while good == False :
-        if eleccion != "a" and  eleccion != "b":
-            eleccion = input("->").lower()
-        else:
-            good = True
+    while eleccion != "a" and eleccion != "b":
+        eleccion = input("->").lower()
 
-        return eleccion
+    return eleccion
 
 def crearTabla (correcto) :
     lista = []
