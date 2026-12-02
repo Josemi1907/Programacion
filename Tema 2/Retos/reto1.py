@@ -35,7 +35,7 @@ def eleccionCorrecta () :
                 good = True
             case _:
                 print ("Eleccion incorrecta, vuelva a decir")
-        return eleccion
+    return eleccion
 
 def añadirCancion (titulos, duraciones) :  
     cancion = False
@@ -43,7 +43,7 @@ def añadirCancion (titulos, duraciones) :
     segundos = []
     añadir = input ("Dime una cancion: ")
     añadir2 = input("Dime los segundos que dura: ")
-    if añadir not in titulos :
+    if añadir.lower() not in [titulo.lower() for titulo in titulos] :
         cancion = True
         titulo.append (añadir)
         titulos.append (añadir)

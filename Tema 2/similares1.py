@@ -14,6 +14,6 @@ def segundoDef (lista) :
 
     print (suma)
 
-lista = [1492, 3]
+lista = [1492, 1300]
 primeraDef(lista)
 segundoDef(lista)
